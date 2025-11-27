@@ -25,11 +25,11 @@ export default function Home() {
                     </div>
                 </Link>
 
-                <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-center font-outfit flex flex-col gap-2">
-                    <span className="text-3xl md:text-4xl text-muted-foreground">Hello, I'm</span>
-                    <AuroraText>Yazdani Nizami</AuroraText>
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-center font-outfit flex flex-col gap-2">
+                    <span className="text-2xl sm:text-3xl md:text-4xl text-muted-foreground">Hello, I'm</span>
+                    <span className="whitespace-nowrap"><AuroraText>Yazdani Nizami</AuroraText></span>
                 </h1>
-                <p className="text-xl font-bold text-muted-foreground max-w-[700px] mx-auto font-inter">
+                <p className="text-base sm:text-lg md:text-xl font-bold text-muted-foreground max-w-[700px] mx-auto font-inter px-4">
                     UI/UX Designer & Software Engineer designing exceptional digital experiences that blend aesthetics with functionality.
                 </p>
 
