@@ -29,7 +29,7 @@ export default function Home() {
                     <span className="text-xl sm:text-3xl md:text-4xl text-muted-foreground">Hello, I'm</span>
                     <span className="whitespace-nowrap"><AuroraText>Yazdani Nizami</AuroraText></span>
                 </h1>
-                <p className="text-sm sm:text-lg md:text-xl font-bold text-muted-foreground max-w-[700px] mx-auto font-inter px-4">
+                <p className="text-base sm:text-lg md:text-xl font-bold text-muted-foreground max-w-[700px] mx-auto font-inter px-6 leading-relaxed">
                     UI/UX Designer & Software Engineer designing exceptional digital experiences that blend aesthetics with functionality.
                 </p>
 
