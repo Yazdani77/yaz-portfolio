@@ -8,6 +8,16 @@ import { useState } from "react";
 
 const projects = [
     {
+        title: "CryptoVault Pro",
+        category: "Web Application",
+        description: "Real-time crypto analytics platform featuring whale tracking, market heatmaps, and AI-driven sentiment analysis.",
+        tags: ["JavaScript", "Chart.js", "API Integration"],
+        color: "bg-cyan-100 text-cyan-900",
+        pageUrl: "/crypto-analytics/index.html",
+        status: "New",
+        image: "https://images.unsplash.com/photo-1605792657660-596af9009e82?q=80&w=800&auto=format&fit=crop"
+    },
+    {
         title: "Food Delivery App",
         category: "Mobile UI",
         description: "User-friendly food delivery interface with real-time tracking and intuitive navigation.",

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Crypto Analytics - Track Every Coin by Yazdani</title>
+    <meta name="description"
+        content="Track all cryptocurrencies with detailed analytics, buying activity, volume data, and trend insights to make informed investment decisions. Built by Yazdani.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-wrapper">
+        <div class="bg-gradient-orb orb-1"></div>
+        <div class="bg-gradient-orb orb-2"></div>
+        <div class="bg-gradient-orb orb-3"></div>
+        <div class="floating-particles" id="particles"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="logo">
+                    <div class="logo-icon">
+                        <svg width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="22.5" cy="22.5" r="20" stroke="url(#logoGradient)" stroke-width="2.5" />
+                            <path d="M22.5 8L27 18L37 20L30 27L31.5 37L22.5 32L13.5 37L15 27L8 20L18 18L22.5 8Z"
+                                fill="url(#logoGradient)" />
+                            <defs>
+                                <linearGradient id="logoGradient" x1="8" y1="8" x2="37" y2="37">
+                                    <stop offset="0%" stop-color="#00F5FF" />
+                                    <stop offset="50%" stop-color="#FF00E5" />
+                                    <stop offset="100%" stop-color="#FFD700" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">CryptoVault Pro</span>
+                </div>
+                <nav class="nav">
+                    <a href="#dashboard" class="nav-link active" data-text="Dashboard">Dashboard</a>
+                    <a href="#all-coins" class="nav-link" data-text="All Coins">All Coins</a>
+                    <a href="#whale-tracker" class="nav-link" data-text="Whale Tracker">🐋 Whales</a>
+                    <a href="#analytics" class="nav-link" data-text="Analytics">Analytics</a>
+                    <a href="#trends" class="nav-link" data-text="Trends">Trends</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-refresh" id="refreshBtn">
+                        <span class="btn-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path
+                                    d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                            </svg>
+                        </span>
+                        <span class="btn-text">Refresh</span>
+                        <span class="btn-shimmer"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="title-line">Complete Crypto Analytics</span>
+                        <span class="title-line">Track <span class="gradient-text-animated">Every Coin</span></span>
+                    </h1>
+                    <p class="hero-subtitle">Real-time data, volume insights, and trend analysis for all
+                        cryptocurrencies</p>
+                    <p class="hero-creator">Built by <span class="creator-name">Yazdani</span></p>
+
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <div class="search-box">
+                            <svg class="search-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.35-4.35" />
+                            </svg>
+                            <input type="text" id="coinSearch" placeholder="Search any cryptocurrency..."
+                                class="search-input">
+                            <div class="search-results" id="searchResults"></div>
+                        </div>
+                    </div>
+
+                    <!-- Global Stats -->
+                    <div class="hero-stats">
+                        <div class="stat-card floating">
+                            <div class="stat-icon">🪙</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Total Coins</div>
+                                <div class="stat-value" id="totalCoins">--</div>
+                            </div>
+                        </div>
+                        <div class="stat-card floating" style="animation-delay: 0.2s">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Market Cap</div>
+                                <div class="stat-value" id="totalMarketCap">--</div>
+                            </div>
+                        </div>
+                        <div class="stat-card floating" style="animation-delay: 0.4s">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <div class="stat-label">24h Volume</div>
+                                <div class="stat-value" id="totalVolume">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Sentiment & Prediction Hub -->
+            <section class="ai-hub-section" id="ai-hub">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-decorator"></span>
+                        🧠 AI Market Intelligence
+                        <span class="title-decorator"></span>
+                    </h2>
+                </div>
+
+                <div class="ai-grid">
+                    <!-- Fear & Greed Meter -->
+                    <div class="ai-card sentiment-card">
+                        <div class="card-glow"></div>
+                        <h3>Market Sentiment</h3>
+                        <div class="sentiment-meter-container">
+                            <div class="sentiment-gauge">
+                                <div class="gauge-fill" id="sentimentFill"></div>
+                                <div class="gauge-cover">
+                                    <span id="sentimentValue">--</span>
+                                    <span id="sentimentLabel">Neutral</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="ai-insight">Market is currently in <strong id="sentimentText">neutral</strong>
+                            territory.</p>
+                    </div>
+
+                    <!-- AI Trend Prediction -->
+                    <div class="ai-card prediction-card">
+                        <div class="card-glow"></div>
+                        <h3>🤖 AI Trend Forecast (24h)</h3>
+                        <div class="prediction-list" id="aiPredictions">
+                            <!-- Populated by JS -->
+                            <div class="loading-skeleton-text"></div>
+                            <div class="loading-skeleton-text"></div>
+                            <div class="loading-skeleton-text"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Crypto Heatmap -->
+            <section class="heatmap-section" id="heatmap">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-decorator"></span>
+                        🔥 Market Heatmap
+                        <span class="title-decorator"></span>
+                    </h2>
+                </div>
+                <div class="heatmap-container" id="cryptoHeatmap">
+                    <!-- Populated by JS -->
+                    <div class="loading-text">Loading Heatmap...</div>
+                </div>
+            </section>
+
+            <!-- Market Overview - Top Coins -->
+            <section class="market-overview" id="dashboard">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-decorator"></span>
+                        Top Performing Coins
+                        <span class="title-decorator"></span>
+                    </h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="top">Top 10</button>
+                        <button class="view-btn" data-view="gainers">Top Gainers</button>
+                        <button class="view-btn" data-view="losers">Top Losers</button>
+                        <button class="view-btn" data-view="volume">High Volume</button>
+                    </div>
+                </div>
+
+                <div class="cards-grid" id="topCoinsGrid">
+                    <!-- Populated by JavaScript -->
+                    <div class="loading-skeleton">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Coins Table -->
+            <section class="all-coins-section" id="all-coins">
+                <h2 class="section-title">
+                    <span class="title-decorator"></span>
+                    All Cryptocurrencies
+                    <span class="title-decorator"></span>
+                </h2>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <label>Sort By:</label>
+                        <select id="sortBy" class="filter-select">
+                            <option value="market_cap">Market Cap</option>
+                            <option value="volume">24h Volume</option>
+                            <option value="price_change">Price Change</option>
+                            <option value="price">Price</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Show:</label>
+                        <select id="perPage" class="filter-select">
+                            <option value="30" selected>30 Coins</option>
+                            <option value="50">50 Coins</option>
+                            <option value="100">100 Coins</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Coins Table -->
+                <div class="table-container">
+                    <table class="coins-table" id="coinsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Coin</th>
+                                <th>Price</th>
+                                <th>24h Change</th>
+                                <th>7d Change</th>
+                                <th>Market Cap</th>
+                                <th>Volume (24h)</th>
+                                <th>Circulating Supply</th>
+                                <th>Activity</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="coinsTableBody">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination" id="pagination">
+                    <!-- Pagination controls -->
+                </div>
+            </section>
+
+            <!-- Analytics Dashboard -->
+            <section class="analytics-section" id="analytics">
+                <h2 class="section-title">
+                    <span class="title-decorator"></span>
+                    Market Analytics
+                    <span class="title-decorator"></span>
+                </h2>
+
+                <div class="analytics-grid">
+                    <!-- Volume Analysis -->
+                    <div class="analytics-card">
+                        <div class="card-glow"></div>
+                        <h3 class="analytics-title">📈 Volume Trends</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="volumeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Market Dominance -->
+                    <div class="analytics-card">
+                        <div class="card-glow"></div>
+                        <h3 class="analytics-title">🥧 Market Dominance</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="dominanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Price Correlation -->
+                    <div class="analytics-card wide">
+                        <div class="card-glow"></div>
+                        <h3 class="analytics-title">📊 Multi-Coin Price Comparison</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Whale Tracker Section -->
+            <section class="whale-tracker-section" id="whale-tracker">
+                <h2 class="section-title">
+                    <span class="title-decorator"></span>
+                    🐋 Whale Tracker
+                    <span class="title-decorator"></span>
+                </h2>
+                <p
+                    style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Track large buy/sell movements by major investors. Whale activity often signals significant market
+                    movements.
+                </p>
+
+                <div class="whale-grid">
+                    <!-- Recent Whale Movements -->
+                    <div class="whale-card large-card">
+                        <div class="card-glow"></div>
+                        <div class="whale-header">
+                            <h3>🌊 Recent Whale Movements</h3>
+                            <div class="whale-live-indicator">
+                                <span class="live-dot"></span>
+                                <span>Live</span>
+                            </div>
+                        </div>
+                        <div class="whale-movements-list" id="whaleMovementsList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Whale Buy Pressure -->
+                    <div class="whale-card">
+                        <div class="card-glow"></div>
+                        <div class="whale-header">
+                            <h3>📈 Strong Buy Pressure</h3>
+                            <span class="whale-count" id="buyPressureCount">0</span>
+                        </div>
+                        <div class="whale-list" id="buyPressureList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Whale Sell Pressure -->
+                    <div class="whale-card">
+                        <div class="card-glow"></div>
+                        <div class="whale-header">
+                            <h3>📉 Strong Sell Pressure</h3>
+                            <span class="whale-count" id="sellPressureCount">0</span>
+                        </div>
+                        <div class="whale-list" id="sellPressureList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Whale Accumulation -->
+                    <div class="whale-card">
+                        <div class="card-glow"></div>
+                        <div class="whale-header">
+                            <h3>💎 Whale Accumulation</h3>
+                            <span class="whale-count" id="accumulationCount">0</span>
+                        </div>
+                        <div class="whale-list" id="accumulationList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- On-Chain Analytics Section -->
+            <section class="onchain-section" id="onchain-analytics">
+                <h2 class="section-title">
+                    <span class="title-decorator"></span>
+                    ⛓️ On-Chain Analytics
+                    <span class="title-decorator"></span>
+                </h2>
+                <p
+                    style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+                    Advanced blockchain transaction analysis. View real-time on-chain data including wallet addresses,
+                    transaction amounts, and token movements across major blockchains.
+                </p>
+
+                <!-- Transaction Filters -->
+                <div class="onchain-filters">
+                    <div class="filter-group">
+                        <label>Blockchain:</label>
+                        <select id="blockchainFilter" class="filter-select">
+                            <option value="all">All Chains</option>
+                            <option value="ethereum">Ethereum</option>
+                            <option value="bitcoin">Bitcoin</option>
+                            <option value="solana">Solana</option>
+                            <option value="bsc">BSC</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Transaction Type:</label>
+                        <select id="txTypeFilter" class="filter-select">
+                            <option value="all">All Types</option>
+                            <option value="large">Large Transfers (>$100K)</option>
+                            <option value="whale">Whale Activity (>$1M)</option>
+                            <option value="recent">Recent (Last Hour)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Token:</label>
+                        <select id="tokenFilter" class="filter-select">
+                            <option value="all">All Tokens</option>
+                            <option value="btc">Bitcoin</option>
+                            <option value="eth">Ethereum</option>
+                            <option value="usdt">USDT</option>
+                            <option value="usdc">USDC</option>
+                        </select>
+                    </div>
+                    <button class="btn-filter" id="applyFilters">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                        </svg>
+                        Apply Filters
+                    </button>
+                </div>
+
+                <!-- Transaction Stats -->
+                <div class="onchain-stats">
+                    <div class="onchain-stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Transactions</div>
+                            <div class="stat-value" id="totalTransactions">--</div>
+                        </div>
+                    </div>
+                    <div class="onchain-stat-card">
+                        <div class="stat-icon">💵</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Volume</div>
+                            <div class="stat-value" id="totalTxVolume">--</div>
+                        </div>
+                    </div>
+                    <div class="onchain-stat-card">
+                        <div class="stat-icon">🐋</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Whale Transactions</div>
+                            <div class="stat-value" id="whaleTransactions">--</div>
+                        </div>
+                    </div>
+                    <div class="onchain-stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Avg. Transaction</div>
+                            <div class="stat-value" id="avgTransaction">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction Table -->
+                <div class="onchain-table-container">
+                    <div class="table-header">
+                        <h3>📜 Recent On-Chain Transactions</h3>
+                        <div class="table-actions">
+                            <button class="btn-export" id="exportTransactions">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                                Export CSV
+                            </button>
+                            <button class="btn-refresh-small" id="refreshTransactions">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="transaction-table-wrapper">
+                        <table class="transaction-table" id="transactionTable">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Blockchain</th>
+                                    <th>From Address</th>
+                                    <th>To Address</th>
+                                    <th>Token</th>
+                                    <th>Amount</th>
+                                    <th>USD Value</th>
+                                    <th>Type</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Transaction Details Modal Trigger -->
+                <div class="onchain-info">
+                    <p>💡 <strong>Note:</strong> All data shown is public blockchain information. Wallet addresses are
+                        anonymized public keys with no personal identity information.</p>
+                </div>
+            </section>
+
+            <!-- Trending & Activity -->
+            <section class="trending-section" id="trends">
+                <h2 class="section-title">
+                    <span class="title-decorator"></span>
+                    Market Activity & Trends
+                    <span class="title-decorator"></span>
+                </h2>
+
+                <div class="activity-grid">
+                    <!-- Most Active Today -->
+                    <div class="activity-card">
+                        <div class="card-glow"></div>
+                        <div class="activity-header">
+                            <h3><span class="emoji-bounce">🔥</span> Most Active Today</h3>
+                            <span class="activity-count" id="activeCount">0</span>
+                        </div>
+                        <div class="activity-list" id="activeList"></div>
+                    </div>
+
+                    <!-- Top Gainers -->
+                    <div class="activity-card">
+                        <div class="card-glow"></div>
+                        <div class="activity-header">
+                            <h3><span class="emoji-bounce">🚀</span> Top Gainers (24h)</h3>
+                            <span class="activity-count" id="gainersCount">0</span>
+                        </div>
+                        <div class="activity-list" id="gainersList"></div>
+                    </div>
+
+                    <!-- Top Losers -->
+                    <div class="activity-card">
+                        <div class="card-glow"></div>
+                        <div class="activity-header">
+                            <h3><span class="emoji-bounce">�</span> Top Losers (24h)</h3>
+                            <span class="activity-count" id="losersCount">0</span>
+                        </div>
+                        <div class="activity-list" id="losersList"></div>
+                    </div>
+
+                    <!-- Trending Searches -->
+                    <div class="activity-card">
+                        <div class="card-glow"></div>
+                        <div class="activity-header">
+                            <h3><span class="emoji-bounce">�</span> Trending Searches</h3>
+                            <span class="activity-count" id="trendingCount">0</span>
+                        </div>
+                        <div class="activity-list" id="trendingList"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Coin Detail Modal -->
+    <div class="modal" id="coinModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+
+            <div class="modal-body" id="modalBody">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 Complete Crypto Analytics. Built with ❤️ by <strong>Yazdani</strong></p>
+                </div>
+                <div class="footer-right">
+                    <p>Data powered by CoinGecko API • Real-time updates every minute</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
