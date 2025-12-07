@@ -72,7 +72,11 @@ export default function ProjectsPage() {
 
     const handleProjectClick = (project: typeof projects[0]) => {
         if (project.pageUrl) {
-            router.push(project.pageUrl);
+            if (project.pageUrl.endsWith('.html')) {
+                window.location.href = project.pageUrl;
+            } else {
+                router.push(project.pageUrl);
+            }
         } else if (project.figmaUrl) {
             setSelectedProject(project);
         }
