@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
     const pathname = usePathname();
 
+    if (pathname === "/wedding-invite") return null;
+
     const routes = [
         { href: "/", label: "Home" },
         { href: "/projects", label: "Projects" },

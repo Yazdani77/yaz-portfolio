@@ -5,80 +5,8 @@ import Image from "next/image";
 import { ArrowLeft, Search, MapPin, ShoppingCart, Star, Clock, Bike, ChevronRight, TrendingUp, Percent, Smartphone, Package, Zap, Users, Award, Heart } from "lucide-react";
 import { useState } from "react";
 
-const cuisines = [
-    { name: "North Indian", icon: "🍛", image: "/food-north-indian.png", color: "from-orange-400 to-red-500", description: "Rich, aromatic curries" },
-    { name: "South Indian", icon: "🥘", image: "/food-south-indian.png", color: "from-green-400 to-teal-500", description: "Crispy dosas & idlis" },
-    { name: "Italian", icon: "🍕", image: "/food-italian.png", color: "from-red-400 to-pink-500", description: "Pizza & pasta perfection" },
-    { name: "Chinese", icon: "🥡", color: "from-yellow-400 to-orange-500", description: "Wok-tossed delights" },
-    { name: "Fast Food", icon: "🍔", color: "from-yellow-500 to-red-500", description: "Quick bites, big taste" },
-    { name: "Desserts", icon: "🍰", color: "from-pink-400 to-purple-500", description: "Sweet indulgence" },
-];
-
-const restaurants = [
-    {
-        name: "Spice Junction",
-        cuisine: "North Indian, Mughlai",
-        rating: 4.5,
-        deliveryTime: "30-35 mins",
-        price: "₹300 for two",
-        offer: "50% OFF up to ₹100",
-        image: "/food-north-indian.png",
-        distance: "2.5 km",
-        popular: true
-    },
-    {
-        name: "Dosa Palace",
-        cuisine: "South Indian, Breakfast",
-        rating: 4.7,
-        deliveryTime: "25-30 mins",
-        price: "₹200 for two",
-        offer: "40% OFF up to ₹80",
-        image: "/food-south-indian.png",
-        distance: "1.8 km",
-        popular: true
-    },
-    {
-        name: "La Bella Italia",
-        cuisine: "Italian, Pizza, Pasta",
-        rating: 4.6,
-        deliveryTime: "35-40 mins",
-        price: "₹500 for two",
-        offer: "60% OFF up to ₹120",
-        image: "/food-italian.png",
-        distance: "3.2 km",
-        popular: true
-    },
-    {
-        name: "Dragon Wok",
-        cuisine: "Chinese, Asian",
-        rating: 4.4,
-        deliveryTime: "30-35 mins",
-        price: "₹350 for two",
-        offer: "FREE DELIVERY",
-        distance: "2.1 km",
-        popular: false
-    },
-    {
-        name: "Burger Barn",
-        cuisine: "Fast Food, Burgers",
-        rating: 4.3,
-        deliveryTime: "20-25 mins",
-        price: "₹250 for two",
-        offer: "50% OFF up to ₹100",
-        distance: "1.5 km",
-        popular: false
-    },
-    {
-        name: "Sweet Treats",
-        cuisine: "Desserts, Bakery",
-        rating: 4.8,
-        deliveryTime: "25-30 mins",
-        price: "₹300 for two",
-        offer: "30% OFF up to ₹75",
-        distance: "2.8 km",
-        popular: false
-    },
-];
+import { restaurants, cuisines } from "./data";
+import { useCart } from "./CartContext";
 
 const features = [
     { icon: Zap, title: "Lightning Fast", description: "Get your food delivered in 30 minutes or less", color: "from-yellow-400 to-orange-500" },
@@ -95,10 +23,16 @@ const testimonials = [
 
 export default function TasteIndiaPage() {
     const [selectedCuisine, setSelectedCuisine] = useState<string>("All");
+    const [searchQuery, setSearchQuery] = useState<string>("");
+    const { totalItems } = useCart();
 
-    const filteredRestaurants = selectedCuisine === "All"
-        ? restaurants
-        : restaurants.filter(r => r.cuisine.toLowerCase().includes(selectedCuisine.toLowerCase()));
+    const filteredRestaurants = restaurants.filter(r => {
+        const matchesCuisine = selectedCuisine === "All" || r.cuisine.toLowerCase().includes(selectedCuisine.toLowerCase());
+        const matchesSearch = r.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            r.cuisine.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            r.menu.some(item => item.name.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchesCuisine && matchesSearch;
+    });
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-red-50 relative overflow-hidden">
@@ -126,10 +60,12 @@ export default function TasteIndiaPage() {
                         <div className="flex items-center gap-6">
                             <MapPin className="h-6 w-6 text-orange-600 hover:scale-110 transition-transform cursor-pointer" />
                             <Heart className="h-6 w-6 text-gray-600 hover:text-red-500 hover:fill-red-500 hover:scale-110 cursor-pointer transition-all" />
-                            <div className="relative group">
-                                <ShoppingCart className="h-6 w-6 text-gray-600 cursor-pointer hover:text-orange-600 hover:scale-110 transition-all" />
-                                <span className="absolute -top-2 -right-2 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition-transform">0</span>
-                            </div>
+                            <Link href="/projects/food-delivery/checkout" className="relative group cursor-pointer block">
+                                <ShoppingCart className="h-6 w-6 text-gray-600 hover:text-orange-600 hover:scale-110 transition-all" />
+                                {totalItems > 0 && (
+                                    <span className="absolute -top-2 -right-2 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold shadow-lg group-hover:scale-110 transition-transform">{totalItems}</span>
+                                )}
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -168,7 +104,9 @@ export default function TasteIndiaPage() {
                             <MapPin className="absolute left-5 top-1/2 transform -translate-y-1/2 h-6 w-6 text-orange-600 group-hover:scale-110 transition-transform" />
                             <input
                                 type="text"
-                                placeholder="Enter your delivery location..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Search for restaurants, cuisine, or a dish (e.g., Biryani, Burger)..."
                                 className="w-full pl-14 pr-6 py-5 border-3 border-orange-300 rounded-2xl focus:outline-none focus:ring-4 focus:ring-orange-400 focus:border-orange-500 text-lg shadow-xl bg-white/90 backdrop-blur-sm transition-all"
                             />
                         </div>
@@ -317,61 +255,63 @@ export default function TasteIndiaPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {filteredRestaurants.map((restaurant, index) => (
-                        <div key={index} className="bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-500 cursor-pointer group hover:scale-105">
-                            <div className="relative h-64 bg-gradient-to-br from-orange-100 to-red-100 overflow-hidden">
-                                {restaurant.image ? (
-                                    <Image
-                                        src={restaurant.image}
-                                        alt={restaurant.name}
-                                        fill
-                                        className="object-cover group-hover:scale-125 group-hover:rotate-3 transition-all duration-700"
-                                    />
-                                ) : (
-                                    <div className="w-full h-full flex items-center justify-center text-8xl">
-                                        {cuisines.find(c => restaurant.cuisine.includes(c.name))?.icon || "🍽️"}
-                                    </div>
-                                )}
+                        <Link href={`/projects/food-delivery/${restaurant.id}`} key={index}>
+                            <div className="bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-orange-500/20 transition-all duration-500 cursor-pointer group hover:scale-105 h-full flex flex-col">
+                                <div className="relative h-64 bg-gradient-to-br from-orange-100 to-red-100 overflow-hidden">
+                                    {restaurant.image ? (
+                                        <Image
+                                            src={restaurant.image}
+                                            alt={restaurant.name}
+                                            fill
+                                            className="object-cover group-hover:scale-125 group-hover:rotate-3 transition-all duration-700"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full flex items-center justify-center text-8xl">
+                                            {cuisines.find(c => restaurant.cuisine.includes(c.name))?.icon || "🍽️"}
+                                        </div>
+                                    )}
 
-                                {/* Gradient overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    {/* Gradient overlay */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-                                {/* Glow effect on hover */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-orange-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    {/* Glow effect on hover */}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-orange-500/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-                                {restaurant.offer && (
-                                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white px-4 py-3 flex items-center justify-center gap-2 font-bold shadow-lg">
-                                        <Percent className="h-5 w-5 animate-pulse" />
-                                        <span className="text-sm">{restaurant.offer}</span>
-                                    </div>
-                                )}
+                                    {restaurant.offer && (
+                                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white px-4 py-3 flex items-center justify-center gap-2 font-bold shadow-lg">
+                                            <Percent className="h-5 w-5 animate-pulse" />
+                                            <span className="text-sm">{restaurant.offer}</span>
+                                        </div>
+                                    )}
 
-                                <Heart className="absolute top-4 right-4 h-7 w-7 text-white/80 hover:text-red-500 hover:fill-red-500 hover:scale-125 transition-all cursor-pointer drop-shadow-2xl" />
-                            </div>
-                            <div className="p-6">
-                                <h4 className="font-black text-2xl text-gray-800 mb-2 group-hover:text-orange-600 transition-colors">{restaurant.name}</h4>
-                                <p className="text-sm text-gray-600 mb-4 font-medium">{restaurant.cuisine}</p>
-                                <div className="flex items-center justify-between text-sm mb-4">
-                                    <div className="flex items-center gap-2 bg-gradient-to-r from-green-50 to-emerald-50 px-3 py-2 rounded-xl border border-green-200">
-                                        <Star className="h-5 w-5 fill-green-600 text-green-600" />
-                                        <span className="font-black text-green-700 text-base">{restaurant.rating}</span>
+                                    <Heart className="absolute top-4 right-4 h-7 w-7 text-white/80 hover:text-red-500 hover:fill-red-500 hover:scale-125 transition-all cursor-pointer drop-shadow-2xl" />
+                                </div>
+                                <div className="p-6 flex-1 flex flex-col">
+                                    <h4 className="font-black text-2xl text-gray-800 mb-2 group-hover:text-orange-600 transition-colors">{restaurant.name}</h4>
+                                    <p className="text-sm text-gray-600 mb-4 font-medium">{restaurant.cuisine}</p>
+                                    <div className="flex items-center justify-between text-sm mb-4">
+                                        <div className="flex items-center gap-2 bg-gradient-to-r from-green-50 to-emerald-50 px-3 py-2 rounded-xl border border-green-200">
+                                            <Star className="h-5 w-5 fill-green-600 text-green-600" />
+                                            <span className="font-black text-green-700 text-base">{restaurant.rating}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2 text-gray-700">
+                                            <Clock className="h-5 w-5 text-orange-600" />
+                                            <span className="font-semibold">{restaurant.deliveryTime}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2 text-gray-700">
+                                            <Bike className="h-5 w-5 text-orange-600" />
+                                            <span className="font-semibold">{restaurant.distance}</span>
+                                        </div>
                                     </div>
-                                    <div className="flex items-center gap-2 text-gray-700">
-                                        <Clock className="h-5 w-5 text-orange-600" />
-                                        <span className="font-semibold">{restaurant.deliveryTime}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2 text-gray-700">
-                                        <Bike className="h-5 w-5 text-orange-600" />
-                                        <span className="font-semibold">{restaurant.distance}</span>
+                                    <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+                                        <p className="text-sm text-gray-500 font-medium">{restaurant.price}</p>
+                                        <button className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2 rounded-full text-sm font-bold hover:shadow-lg hover:scale-105 transition-all">
+                                            View Menu
+                                        </button>
                                     </div>
                                 </div>
-                                <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                                    <p className="text-sm text-gray-500 font-medium">{restaurant.price}</p>
-                                    <button className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2 rounded-full text-sm font-bold hover:shadow-lg hover:scale-105 transition-all">
-                                        Order Now
-                                    </button>
-                                </div>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             </section>
